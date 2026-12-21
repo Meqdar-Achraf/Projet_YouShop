@@ -1,6 +1,6 @@
 CREATE DATABASE IF NOT EXISTS YouShop;
 USE YouShop;
-
+ALTER DATABASE YouShop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS categories(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -80,3 +80,22 @@ VALUES
     (6,5), (7,6), (8,4), (8,6), (9,1), (9,4), (10,6), (11,2), 
     (12,4), (13,3), (14,2), (15,2), (15,3), (16,1), (17,6), 
     (18,5), (19,6), (20,1), (20,4);
+
+
+
+SELECT produits.*, categories.nom AS categorie, GROUP_CONCAT(tags.nom SEPARATOR ', ') AS tags 
+FROM produits
+JOIN categories ON produits.id_categorie = categories.id
+JOIN produit_tag ON produits.id = produit_tag.id_produit
+JOIN tags ON tags.id = produit_tag.id_tag
+GROUp BY produits.id;
+
+SELECT tags.*, GROUP_CONCAT(produits.nom SEPARATOR ', ') as produits from tags 
+JOIN produit_tag ON tags.id = produit_tag.id_tag
+JOIN produits ON produit_tag.id_produit = produits.id
+group by tags.id;
+
+SELECT categories.*, GROUP_CONCAT(produits.nom SEPARATOR ', ') as produits from categories 
+JOIN produits ON categories.id = produits.id_categorie
+group by categories.id;
+
