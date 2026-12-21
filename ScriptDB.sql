@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS YouShop;
 USE YouShop;
 
+
 CREATE TABLE IF NOT EXISTS categories(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
@@ -31,3 +32,51 @@ CREATE TABLE if NOT EXISTS produit_tag(
     FOREIGN KEY (id_produit) REFERENCES produits(id),
     FOREIGN KEY (id_tag) REFERENCES tags(id)
 );
+
+
+INSERT IGNORE INTO categories(nom, description) 
+VALUES
+  ("Informatique", "Ordinateurs et composants" ),
+  ("Périphériques", "Claviers, souris, écrans et imprimantes" ),
+  ("Réseau", "Matériel de connexion et câblage" ),
+  ("Stockage", "Disques, clés USB et cartes mémoire" ),
+  ("Accessoires", "Sacs, supports et alimentation" );
+
+INSERT IGNORE INTO tags(nom)
+VALUES
+  ("Nouveau" ),
+  ("Promo" ),
+  ("Populaire" ),
+  ("Sans fil" ),
+  ("Gaming" ),
+  ("Bureautique" );
+
+INSERT IGNORE INTO produits(reference, nom, description, quantite, prix, id_categorie)
+VALUES
+  ( "INF-001", "PC portable 15", "Core i5, 8 Go RAM, SSD 512 Go", 12, 6500, 1),
+  ( "INF-002", "PC de bureau", "Core i7, 16 Go RAM", 5, 8200, 1),
+  ( "INF-003", "Barrette RAM 8 Go", "DDR4 3200 MHz", 30, 280, 1),
+  ( "INF-004", "Carte graphique", "8 Go GDDR6", 4, 3900, 1),
+  ( "PER-001", "Souris sans fil", "Souris optique 1600 DPI", 45, 120, 2),
+  ( "PER-002", "Clavier mécanique", "Rétroéclairé, disposition AZERTY", 18, 450, 2),
+  ( "PER-003", "Écran 24", "Full HD IPS", 9, 1300, 2),
+  ( "PER-004", "Imprimante laser", "Monochrome avec Wi-Fi", 6, 1750, 2),
+  ( "RES-001", "Routeur Wi-Fi 6", "Double bande", 14, 700, 3),
+  ( "RES-002", "Switch 8 ports", "Gigabit Ethernet", 11, 250, 3),
+  ( "RES-003", "Câble RJ45 5 m", "Catégorie 6", 80, 40, 3),
+  ( "RES-004", "Répéteur Wi-Fi", "Extension de couverture", 0, 220, 3),
+  ( "STO-001", "SSD 1 To", "NVMe M.2", 22, 850, 4),
+  ( "STO-002", "Disque externe 2 To", "USB 3.0", 16, 750, 4),
+  ( "STO-003", "Clé USB 64 Go", "USB 3.2", 60, 70, 4),
+  ( "STO-004", "Carte microSD 128 Go", "Classe 10", 35, 130, 4),
+  ( "ACC-001", "Sac pour portable", "Compatible 15,6 pouces", 25, 190, 5),
+  ( "ACC-002", "Support ventilé", "Refroidissement pour portable", 13, 160, 5),
+  ( "ACC-003", "Onduleur 850 VA", "Protection contre les coupures", 3, 900, 5),
+  ( "ACC-004", "Casque Bluetooth", "Avec micro intégré", 20, 350, 5);
+
+INSERT IGNORE INTO produit_tag(id_produit, id_tag)
+VALUES
+    (1,3), (1,6), (2,6), (3,3), (4,1), (4,5), (5,3), (5,4), 
+    (6,5), (7,6), (8,4), (8,6), (9,1), (9,4), (10,6), (11,2), 
+    (12,4), (13,3), (14,2), (15,2), (15,3), (16,1), (17,6), 
+    (18,5), (19,6), (20,1), (20,4);
