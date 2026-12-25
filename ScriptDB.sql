@@ -99,3 +99,23 @@ SELECT categories.*, GROUP_CONCAT(produits.nom SEPARATOR ', ') as produits from 
 JOIN produits ON categories.id = produits.id_categorie
 group by categories.id;
 
+ALTER TABLE produits ADD PHOTO BINARY;
+
+SELECT produits,categories
+FROM produits
+full JOIN categories;
+
+
+
+
+ALTER TABLE produit_tag ADD constraint on_delUpd_cascade FOREIGN KEY (id_produit) REFERENCES produits(id) ON DELETE CASCADE ON UPDATE CASCADE; 
+ALTER TABLE produit_tag ADD constraint on_delUpd_cascade_TAG FOREIGN KEY (id_tag) REFERENCES tags(id) ON DELETE CASCADE ON UPDATE CASCADE; 
+
+
+
+insert into produit_tag(id_produit, id_tag)
+SELECT p.id, t.id
+FROM produits p
+CROSS JOIN tags t
+WHERE p.nom = 'Illum dicta nesciun'
+  AND t.nom = 'Nouveau';
